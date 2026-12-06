@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INSIGHTLY | Client Survey Studio</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="app">
+
+        <aside class="sidebar">
+            <div class="brand"><span class="brand-icon">I</span> INSIGHTLY<span class="dot">.</span></div>
+            <div class="workspace">WORKSPACE</div>
+            <button class="nav active" data-view="dashboard">▦ <span>Dashboard</span></button>
+            <button class="nav" data-view="builder">✎ <span>Survey builder</span></button>
+            <button class="nav" data-view="surveys">▤ <span>My surveys</span></button>
+            <button class="nav" data-view="responses">◉ <span>Responses</span></button>
+            <button class="nav" data-view="analytics">↗ <span>Analytics</span></button>
+            <div class="side-bottom">
+                <div class="side-tip">
+                    <span>✦ INSIGHT TIP</span>
+                    <p>Ask better questions. Discover better insights. Make better decisions.</p>
+                </div>
+                <div class="profile-mini">
+                    <div class="avatar">I</div>
+                    <div><strong>Survey Studio</strong><small>Workspace owner</small></div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main">
+
+            <!-- DASHBOARD -->
+            <section class="view active" id="dashboard">
+                <header class="topbar">
+                    <div>
+                        <p class="eyebrow">SURVEY MANAGEMENT PLATFORM</p>
+                        <h1>Good day, <span>Researcher.</span></h1>
+                        <p class="muted">Manage surveys, understand clients and discover insights.</p>
+                    </div>
+                    <button class="primary-btn" onclick="showView('builder')">＋ Create survey</button>
+                </header>
+
+                <div class="hero">
+                    <div>
+                        <span class="hero-tag">YOUR RESEARCH WORKSPACE</span>
+                        <h2>Turn client feedback<br>into meaningful insights.</h2>
+                        <p>Create engaging surveys and understand what your clients really think.</p>
+                        <button class="light-btn" onclick="showView('builder')">Build a survey →</button>
+                    </div>
+                    <div class="hero-art">📊</div>
+                </div>
+
+                <div class="section-head">
+                    <div>
+                        <h2>Overview</h2>
+                        <p>Your survey performance at a glance.</p>
+                    </div>
+                </div>
+                <div class="stats">
+                    <div class="stat"><span>Total surveys</span><b class="stat-icon purple">▤</b>
+                        <h3 id="totalSurveys">0</h3><small>Surveys created</small>
+                    </div>
+                    <div class="stat"><span>Total responses</span><b class="stat-icon blue">◉</b>
+                        <h3 id="totalResponses">0</h3><small>Client submissions</small>
+                    </div>
+                    <div class="stat"><span>Average rating</span><b class="stat-icon green">★</b>
+                        <h3 id="averageRating">—</h3><small>Across rating questions</small>
+                    </div>
+                    <div class="stat"><span>Active surveys</span><b class="stat-icon orange">↗</b>
+                        <h3 id="activeSurveys">0</h3><small>Currently available</small>
+                    </div>
+                </div>
+
+                <div class="grid-two section">
+                    <div class="panel">
+                        <div class="section-head">
+                            <div>
+                                <h2>Recent surveys</h2>
+                                <p>Your latest survey projects.</p>
+                            </div><button class="text-btn" onclick="showView('surveys')">View all →</button>
+                        </div>
+                        <div id="recentSurveys"></div>
+                    </div>
+                    <div class="panel">
+                        <div class="section-head">
+                            <div>
+                                <h2>Recent activity</h2>
+                                <p>Latest client submissions.</p>
+                            </div>
+                        </div>
+                        <div id="recentActivity"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SURVEY BUILDER -->
+            <section class="view" id="builder">
+                <header class="page-header">
+                    <div>
+                        <p class="eyebrow">SURVEY DESIGN STUDIO</p>
+                        <h1>Create a survey</h1>
+                        <p class="muted">Design an engaging client experience.</p>
+                    </div>
+                    <button class="outline-btn" onclick="showView('surveys')">Cancel</button>
+                </header>
+
+                <div class="builder-layout">
+                    <div class="panel builder-form">
+                        <h2>Survey details</h2>
+                        <p class="muted">Start by defining the purpose of your survey.</p>
+                        <div class="field"><label>Survey title</label><input id="surveyTitle"
+                                placeholder="e.g. Customer satisfaction survey"></div>
+                        <div class="field"><label>Description</label><textarea id="surveyDescription" rows="3"
+                                placeholder="Tell clients why you are collecting feedback..."></textarea></div>
+                        <div class="field"><label>Category</label>
+                            <select id="surveyCategory">
+                                <option>Customer satisfaction</option>
+                                <option>Market research</option>
+                                <option>Product feedback</option>
+                                <option>Employee feedback</option>
+                                <option>Event feedback</option>
+                                <option>Service evaluation</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="field"><label>Welcome message</label><textarea id="surveyWelcome" rows="2"
+                                placeholder="Welcome! We value your feedback."></textarea></div>
+                        <div class="field"><label>Thank-you message</label><textarea id="surveyThanks" rows="2"
+                                placeholder="Thank you for your valuable feedback!"></textarea></div>
+                        <div class="divider"></div>
+                        <div class="section-head">
+                            <div>
+                                <h2>Questions</h2>
+                                <p>Add and organize your questions.</p>
+                            </div><span class="badge" id="questionCount">0 questions</span>
+                        </div>
+                        <div id="questionEditor"></div>
+                        <button class="outline-btn full" id="addQuestion">＋ Add a question</button>
+                        <button class="primary-btn full publish-btn" id="saveSurvey">Save survey</button>
+                    </div>
+                    <div class="panel preview-panel">
+                        <div class="preview-label">LIVE STRUCTURE PREVIEW</div>
+                        <div class="preview-card">
+                            <div class="preview-brand">INSIGHTLY</div>
+                            <h2 id="previewTitle">Your survey title</h2>
+                            <p id="previewDescription">Your survey description will appear here.</p>
+                            <div id="previewQuestions"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MY SURVEYS -->
+            <section class="view" id="surveys">
+                <header class="page-header">
+                    <div>
+                        <p class="eyebrow">YOUR PROJECTS</p>
+                        <h1>My surveys</h1>
+                        <p class="muted">Manage, publish and review your survey projects.</p>
+                    </div>
+                    <button class="primary-btn" onclick="newSurvey()">＋ New survey</button>
+                </header>
+                <div id="surveyList" class="survey-grid"></div>
+            </section>
+
+            <!-- RESPONSES -->
+            <section class="view" id="responses">
+                <header class="page-header">
+                    <div>
+                        <p class="eyebrow">CLIENT DATA</p>
+                        <h1>Responses</h1>
+                        <p class="muted">Explore your collected client feedback.</p>
+                    </div>
+                    <button class="outline-btn" onclick="exportResponses()">↓ Export CSV</button>
+                </header>
+                <div class="panel">
+                    <div class="toolbar">
+                        <input id="responseSearch" placeholder="Search client or answer...">
+                        <select id="responseFilter">
+                            <option value="all">All surveys</option>
+                        </select>
+                    </div>
+                    <div id="responseList"></div>
+                </div>
+            </section>
+
+            <!-- ANALYTICS -->
+            <section class="view" id="analytics">
+                <header class="page-header">
+                    <div>
+                        <p class="eyebrow">RESEARCH INTELLIGENCE</p>
+                        <h1>Analytics</h1>
+                        <p class="muted">Understand your response data.</p>
+                    </div>
+                </header>
+                <div class="stats">
+                    <div class="stat"><span>Responses</span>
+                        <h3 id="analyticsResponses">0</h3>
+                    </div>
+                    <div class="stat"><span>Surveys</span>
+                        <h3 id="analyticsSurveys">0</h3>
+                    </div>
+                    <div class="stat"><span>Rating average</span>
+                        <h3 id="analyticsRating">—</h3>
+                    </div>
+                    <div class="stat"><span>Completion</span>
+                        <h3 id="analyticsCompletion">—</h3>
+                    </div>
+                </div>
+                <div class="grid-two section">
+                    <div class="panel">
+                        <h2>Responses by survey</h2><canvas id="surveyChart"></canvas>
+                    </div>
+                    <div class="panel">
+                        <h2>Rating distribution</h2><canvas id="ratingChart"></canvas>
+                    </div>
+                </div>
+                <div class="panel section">
+                    <h2>Feedback highlights</h2>
+                    <div id="feedbackHighlights"></div>
+                </div>
+            </section>
+
+            <!-- CLIENT SURVEY PLAYER -->
+            <section class="view" id="takeSurvey">
+                <div class="survey-player">
+                    <div class="player-brand">INSIGHTLY<span>.</span></div>
+                    <div class="progress-track">
+                        <div id="progressBar"></div>
+                    </div>
+                    <p class="progress-label" id="progressLabel">GET STARTED</p>
+                    <div id="surveyStage"></div>
+                </div>
+            </section>
+
+            <footer>INSIGHTLY © 2026 · Client Survey & Research Studio</footer>
+        </main>
+    </div>
+
+    <!-- RESPONSE DETAIL MODAL -->
+    <div class="modal hidden" id="responseModal">
+        <div class="modal-card">
+            <button class="close-btn" onclick="closeModal()">✕</button>
+            <h2>Client response</h2>
+            <div id="responseDetail"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
